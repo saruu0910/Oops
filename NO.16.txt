@@ -1,0 +1,17 @@
+class GenericSum<T extends Number> {
+    T a, b;
+    GenericSum(T a, T b) {
+        this.a = a;
+        this.b = b;
+    }
+    double sum() {
+        return a.doubleValue() + b.doubleValue();
+    }
+}
+
+public class GenericAdd {
+    public static void main(String[] args) {
+        GenericSum<Integer> obj = new GenericSum<>(5, 10);
+        System.out.println("Sum: " + obj.sum());
+    }
+}

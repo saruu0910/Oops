@@ -1,0 +1,22 @@
+abstract class Sum {
+    abstract void add();
+}
+
+class SumTwo extends Sum {
+    int a = 10, b = 20;
+    void add() { System.out.println("Sum of two: " + (a + b)); }
+}
+
+class SumThree extends Sum {
+    int a = 1, b = 2, c = 3;
+    void add() { System.out.println("Sum of three: " + (a + b + c)); }
+}
+
+public class AbstractSum {
+    public static void main(String[] args) {
+        Sum s = new SumTwo();
+        s.add();
+        s = new SumThree();
+        s.add();
+    }
+}

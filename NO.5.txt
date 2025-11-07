@@ -1,0 +1,40 @@
+class Employee {
+    String name;
+    int id;
+    double basic;
+
+    Employee(String name, int id, double basic) {
+        this.name = name;
+        this.id = id;
+        this.basic = basic;
+    }
+}
+
+class PaySlip extends Employee {
+    double da, hra, gross;
+
+    PaySlip(String name, int id, double basic) {
+        super(name, id, basic);
+    }
+
+    void calculate() {
+        da = 0.1 * basic;
+        hra = 0.15 * basic;
+        gross = basic + da + hra;
+    }
+
+    void display() {
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Basic: " + basic);
+        System.out.println("DA: " + da);
+        System.out.println("HRA: " + hra);
+        System.out.println("Gross: " + gross);
+    }
+
+    public static void main(String[] args) {
+        PaySlip emp = new PaySlip("Bhavya", 101, 25000);
+        emp.calculate();
+        emp.display();
+    }
+}

@@ -1,0 +1,17 @@
+class InvalidInputException extends Exception {
+    InvalidInputException(String msg) { super(msg); }
+}
+
+public class GPAApp {
+    public static void main(String[] args) {
+        try {
+            double marks = 105;
+            if (marks < 0 || marks > 100)
+                throw new InvalidInputException("Marks should be between 0 and 100");
+            double gpa = marks / 10;
+            System.out.println("GPA: " + gpa);
+        } catch (InvalidInputException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
